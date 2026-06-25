@@ -19,6 +19,7 @@ import {
   oidcRuntimeConfig,
   podcastConfig,
   storageConfig,
+  syncConfig,
 } from './config/config';
 import { validateEnv } from './config/env.validation';
 import { loggerConfig } from './common/logger.config';
@@ -117,6 +118,7 @@ import { PodcastModule } from './modules/podcast/podcast.module';
         podcastConfig,
         audiolessEpubConfig,
         djvuConfig,
+        syncConfig,
       ],
     }),
     ScheduleModule.forRoot(),
