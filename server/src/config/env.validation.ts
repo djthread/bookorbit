@@ -182,5 +182,9 @@ export function validateEnv(config: Record<string, unknown>) {
   if (APP_FEATURES.podcasts && result.data.NODE_ENV === 'production' && !result.data.PODCAST_ENCRYPTION_KEY) {
     throw new Error('Environment validation failed:\n  PODCAST_ENCRYPTION_KEY: PODCAST_ENCRYPTION_KEY is required in production');
   }
+
+  if (['true', '1', 'yes', 'on'].includes(result.data.SYNC_ENABLED ?? '') && !result.data.SYNCTHING_API_KEY?.trim()) {
+    throw new Error('Environment validation failed:\n  SYNCTHING_API_KEY: SYNCTHING_API_KEY is required when SYNC_ENABLED is true');
+  }
   return result.data;
 }
