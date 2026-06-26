@@ -97,7 +97,7 @@ import { TtsModule } from './modules/tts/tts.module';
 import { SearchModule } from './modules/search/search.module';
 import { WatchDownloadModule } from './modules/watch-download/watch-download.module';
 import { PodcastModule } from './modules/podcast/podcast.module';
-import { SyncModule } from './modules/sync/sync.module';
+import { SyncthingModule } from './modules/syncthing/syncthing.module';
 
 @Module({
   imports: [
@@ -205,7 +205,7 @@ import { SyncModule } from './modules/sync/sync.module';
     SearchModule,
     WatchDownloadModule,
     PodcastModule,
-    SyncModule,
+    SyncthingModule,
   ],
   providers: [{ provide: APP_INTERCEPTOR, useClass: AuditInterceptor }, ...GLOBAL_GUARDS.map((useClass) => ({ provide: APP_GUARD, useClass }))],
 })

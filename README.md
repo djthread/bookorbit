@@ -92,7 +92,7 @@ Take your library anywhere with the official native BookOrbit app. Read ebooks, 
 - **KOReader Plugin**: An on-device catalog browser with search, download, and status and rating management, alongside full progress and annotation sync.
 - **Annotations & Highlights**: Highlights from the web reader, KOReader, and Kobo merge into one searchable hub. Filter by color, style, and source; export as Markdown, CSV, or JSON.
 - **Hardcover, Readwise & StoryGraph Sync**: Push status, progress, reading dates, and ratings to Hardcover on configurable triggers; status and progress to The StoryGraph; and new highlights and notes to Readwise as you create them, from both the web reader and synced devices. Hardcover read history can be pulled back to backfill blank BookOrbit entries.
-- **Device Sync (Syncthing)**: Automatically deliver collection files to KOReader devices over a local network using the bundled Syncthing sidecar, with no cloud account required. See the [Device Sync setup guide](docs/DEVICE_SYNC.md).
+- **Syncthing Device Sync**: Automatically deliver collection files to KOReader devices and other Syncthing targets over a local network using the bundled Syncthing sidecar, with no cloud account required. See the [Syncthing setup guide](docs/SYNCTHING.md).
 - **Statistics, Goals & Achievements**: Daily reading time, heatmaps, streaks, and library health, plus yearly goals, monthly challenges, and 50+ achievements across five categories. Reading DNA profiles your reading style from your actual session history.
 
 ### Library Management
@@ -152,7 +152,7 @@ One read-along EPUB3 per book: listened to on iPhone, carried offline to Apple W
 
 Read the full walkthrough at **[bookorbit.app/my-workflow](https://bookorbit.app/my-workflow)**.
 
-To enable automatic file delivery to KOReader devices via Syncthing, see **[docs/DEVICE_SYNC.md](docs/DEVICE_SYNC.md)**.
+To enable automatic file delivery to your devices via Syncthing, see **[docs/SYNCTHING.md](docs/SYNCTHING.md)**.
 
 ## KOReader Plugin
 
