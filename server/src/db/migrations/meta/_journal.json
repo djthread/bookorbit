@@ -876,6 +876,27 @@
       "when": 1792516862510,
       "tag": "0124_add_author_metadata_provider_pinned",
       "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1792600000000,
+      "tag": "0125_add_sync_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1792600001000,
+      "tag": "0126_add_sync_layout",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1792600002000,
+      "tag": "0127_add_sync_storage_mode",
+      "breakpoints": true
     }
   ]
 }
