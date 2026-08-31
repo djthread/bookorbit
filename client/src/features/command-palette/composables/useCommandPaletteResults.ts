@@ -15,7 +15,7 @@ import { useGlobalSearch } from '@/features/book/composables/useGlobalSearch'
 import { useCollections } from '@/features/collection/composables/useCollections'
 import { useLibraries } from '@/features/library/composables/useLibraries'
 import { fetchSeries } from '@/features/series/api/series'
-import { searchSettingsNav, visibleSettingsNav } from '@/features/settings/lib/settings-nav'
+import { searchSettingsNav, settingsNavItemLabel, visibleSettingsNav } from '@/features/settings/lib/settings-nav'
 import { useSmartScopes } from '@/features/smart-scope/composables/useSmartScopes'
 import { useThemeStore } from '@/stores/theme'
 import { rankBooks } from '../lib/rank'
@@ -233,7 +233,7 @@ export function useCommandPaletteResults(query: Ref<string>, tab: Ref<PaletteTab
     return searchSettingsNav(groups, trimmed.value, t).map(({ item, group }) => ({
       kind: 'setting' as const,
       key: `setting:${item.id}`,
-      label: t(item.labelKey),
+      label: settingsNavItemLabel(item, t),
       groupLabel: t(group.labelKey),
       description: item.descriptionKey ? t(item.descriptionKey) : '',
       icon: item.icon,

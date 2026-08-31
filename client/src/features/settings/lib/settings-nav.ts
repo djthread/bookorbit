@@ -27,6 +27,7 @@ import {
   PanelBottom,
   Podcast,
   Rss,
+  Share2,
   ScrollText,
   Server,
   Shield,
@@ -63,6 +64,7 @@ export interface SettingsNavItem {
   labelKey: string
   /** The page heading, when the short nav label would not say what the page is on its own. */
   titleKey?: string
+  label?: string
   descriptionKey?: string
   icon: Component
   /** Extra English search terms so the rail search finds a page by concept, not just by title. */
@@ -410,6 +412,15 @@ export const SETTINGS_NAV: readonly SettingsNavGroup[] = [
         isVisible: anyPermission(Permission.KoreaderSync),
       },
       {
+        id: 'syncthing',
+        routeName: 'settings-syncthing',
+        labelKey: 'settings.common.nav.koreader',
+        label: 'Syncthing',
+        icon: Share2,
+        keywords: 'syncthing device sync files collection transfer offline local network',
+        isVisible: anyPermission(Permission.Syncthing),
+      },
+      {
         id: 'opds',
         routeName: 'settings-opds',
         labelKey: 'settings.common.nav.opds',
@@ -588,6 +599,10 @@ export interface SettingsNavSearchHit {
   rank: number
 }
 
+export function settingsNavItemLabel(item: SettingsNavItem, translate: (key: string) => string): string {
+  return item.label ?? translate(item.labelKey)
+}
+
 /**
  * Matches every term against a page's label, description, keywords and group, so "sync" finds
  * Kobo through its keywords. Leaf destinations only: a parent with children is never a target.
@@ -601,9 +616,9 @@ export function searchSettingsNav(groups: readonly SettingsNavGroup[], query: st
   return leaves
     .map(({ item, group }) => {
       const description = item.descriptionKey ? translate(item.descriptionKey) : ''
-      const haystack = `${translate(item.labelKey)} ${description} ${item.keywords ?? ''} ${translate(group.labelKey)}`.toLowerCase()
+      const haystack = `${settingsNavItemLabel(item, translate)} ${description} ${item.keywords ?? ''} ${translate(group.labelKey)}`.toLowerCase()
       if (!terms.every((term) => haystack.includes(term))) return null
-      const label = translate(item.labelKey).toLowerCase()
+      const label = settingsNavItemLabel(item, translate).toLowerCase()
       const lead = terms[0] ?? ''
       const rank = label.startsWith(lead) ? 0 : label.includes(lead) ? 1 : 2
       return { item, group, rank }
