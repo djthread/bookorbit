@@ -13,7 +13,11 @@ const contentScroll = ref<HTMLElement | null>(null)
 
 const maxWidth = computed(() => (route.meta.maxWidth as string | undefined) ?? 'max-w-3xl')
 const match = computed(() => findSettingsNavItem(typeof route.name === 'string' ? route.name : ''))
-const pageTitle = computed(() => (match.value ? t(match.value.item.titleKey ?? match.value.item.labelKey) : t('settings.nav.title')))
+const pageTitle = computed(() => {
+  const item = match.value?.item
+  if (!item) return t('settings.nav.title')
+  return item.label ?? t(item.titleKey ?? item.labelKey)
+})
 const pageIcon = computed(() => match.value?.item.icon ?? Settings)
 /**
  * The header wants a sentence; the nav search keeps the terse one. A locale without the longer
@@ -24,6 +28,7 @@ const pageDescription = computed(() => {
   if (!item) return ''
   const fuller = `settings.nav.pageDescriptions.${item.id}`
   if (te(fuller)) return t(fuller)
+  if (item.description) return item.description
   return item.descriptionKey ? t(item.descriptionKey) : ''
 })
 
