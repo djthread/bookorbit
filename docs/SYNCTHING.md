@@ -142,7 +142,7 @@ By default Syncthing can fall back to public **relay** and **global-discovery** 
 
 **On the device (KOSyncthing+):** set **Network access → LAN only**. This disables global announcement, relays, and auto-upgrade.
 
-**On BookOrbit's Syncthing node:** disable global discovery and relays in the Syncthing GUI (**Actions → Settings → Connections**, uncheck *Global Discovery* and *Enable Relaying*), or via the REST API:
+**On BookOrbit's Syncthing node:** disable global discovery and relays in the Syncthing GUI (**Actions → Settings → Connections**, uncheck _Global Discovery_ and _Enable Relaying_), or via the REST API:
 
 ```bash
 curl -X PATCH -H "X-API-Key: $SYNCTHING_API_KEY" \
@@ -220,11 +220,11 @@ This is useful right after editing a collection or book metadata, or if you beli
 
 The `lastError` field in the status panel contains the specific error message. Common causes:
 
-| Error | Resolution |
-|---|---|
-| Syncthing is unreachable | Check that the sidecar is healthy and `SYNCTHING_URL` is correct. |
-| Source file missing | The book's `absolutePath` no longer exists on disk. Remove the book from the collection or re-scan the library. |
-| Export directory not writable | Ensure `./data/app` is writable by the container's UID/GID (`PUID`/`PGID`). |
+| Error                         | Resolution                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Syncthing is unreachable      | Check that the sidecar is healthy and `SYNCTHING_URL` is correct.                                               |
+| Source file missing           | The book's `absolutePath` no longer exists on disk. Remove the book from the collection or re-scan the library. |
+| Export directory not writable | Ensure `./data/app` is writable by the container's UID/GID (`PUID`/`PGID`).                                     |
 
 ### The device keeps going "out of sync" / progress drops back to 0%
 
@@ -235,8 +235,8 @@ There are two common sources:
 
 1. **Filesystem permissions.** E-readers use FAT/exFAT storage, which can't store
    Unix permission bits. If Syncthing sends permission metadata the device can't
-   apply, the device flags the received files — *including the book files
-   themselves* — as locally changed on its next scan. Those local changes diverge
+   apply, the device flags the received files — _including the book files
+   themselves_ — as locally changed on its next scan. Those local changes diverge
    from BookOrbit's copies, so the server reports the device as needing every file
    again.
 
@@ -281,13 +281,13 @@ When BookOrbit exports a book it tries to **hardlink** it into the sync folder (
 - **Hardlinks:** used when the library and the export directory are on the **same mount point** inside the container.
 - **Copies:** used otherwise — the kernel returns `EXDEV` ("cross-device link") and BookOrbit copies instead.
 
-> **Same filesystem is not enough — it must be the same mount.** `link(2)` fails across different mount points *even when both point at the same physical filesystem*. In the default `docker-compose.yml`, your library (`/books`) and the export directory (under `/data`) are **two separate bind mounts**, so hardlinks never succeed even if `./books` and `./data/app` live on the same XFS/ext4 volume on the host. This is a hard kernel limitation, not a BookOrbit choice.
+> **Same filesystem is not enough — it must be the same mount.** `link(2)` fails across different mount points _even when both point at the same physical filesystem_. In the default `docker-compose.yml`, your library (`/books`) and the export directory (under `/data`) are **two separate bind mounts**, so hardlinks never succeed even if `./books` and `./data/app` live on the same XFS/ext4 volume on the host. This is a hard kernel limitation, not a BookOrbit choice.
 
-> **A nested host path does not help.** Relocating the library's *host* directory to sit physically inside `./data/app` (e.g. `BOOKS_HOST_PATH=./data/app/books`) still leaves it mounted at container target `/books`, which Docker creates as its own bind mount — separate from `/data`. What matters is the **mount as seen inside the container**, not where the host directories nest. The library has to be *reached through* the same mount as the export directory.
+> **A nested host path does not help.** Relocating the library's _host_ directory to sit physically inside `./data/app` (e.g. `BOOKS_HOST_PATH=./data/app/books`) still leaves it mounted at container target `/books`, which Docker creates as its own bind mount — separate from `/data`. What matters is the **mount as seen inside the container**, not where the host directories nest. The library has to be _reached through_ the same mount as the export directory.
 
 **To get hardlinks, put the library and the export directory under a single mount inside the container.** There are two ways to do this — pick whichever fits your setup:
 
-### Option A — keep the export *inside* the books mount
+### Option A — keep the export _inside_ the books mount
 
 Best if your library already lives at `/books` and you don't want to reorganize it.
 
@@ -306,7 +306,7 @@ Best if your library already lives at `/books` and you don't want to reorganize 
          - ${BOOKS_HOST_PATH:-./books}:/books
    ```
 
-### Option B — keep the library *inside* the `/data` mount
+### Option B — keep the library _inside_ the `/data` mount
 
 Best for fresh setups, because the `syncthing` sidecar **already** mounts `./data/app:/data`, so it needs **no compose edit** to serve the export. Both the library and the default export directory (`/data/sync`) then live on the single shared `/data` mount.
 

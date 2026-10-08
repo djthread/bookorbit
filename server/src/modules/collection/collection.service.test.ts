@@ -114,7 +114,17 @@ function makeService() {
     podcastCatalogRepo as never,
     collectionEvents as never,
   );
-  return { service, collectionRepo, libraryService, queryBuilder, bookService, achievementEvents, podcastAccess, podcastCatalogRepo, collectionEvents };
+  return {
+    service,
+    collectionRepo,
+    libraryService,
+    queryBuilder,
+    bookService,
+    achievementEvents,
+    podcastAccess,
+    podcastCatalogRepo,
+    collectionEvents,
+  };
 }
 
 describe('CollectionService', () => {

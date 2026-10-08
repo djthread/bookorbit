@@ -117,7 +117,11 @@ services:
     #      Otherwise keep bridge networking and pair using BookOrbit's address
     #      (tcp://<host-ip>:22000) so no discovery is needed.
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- --header \"X-API-Key: $$STGUIAPIKEY\" http://127.0.0.1:8384/rest/system/ping || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          'wget -qO- --header "X-API-Key: $$STGUIAPIKEY" http://127.0.0.1:8384/rest/system/ping || exit 1',
+        ]
       interval: 30s
       timeout: 10s
       retries: 3

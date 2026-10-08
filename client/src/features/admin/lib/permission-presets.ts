@@ -34,7 +34,7 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
     : []),
   {
     id: 'devices',
-    use: [Permission.KoboSync, Permission.KoreaderSync, Permission.OpdsAccess],
+    use: [Permission.KoboSync, Permission.KoreaderSync, Permission.OpdsAccess, Permission.Syncthing],
     manage: [],
   },
   {
