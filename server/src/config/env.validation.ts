@@ -169,6 +169,10 @@ const envSchema = z.object({
     .transform((val) => val.trim().toLowerCase())
     .pipe(z.enum(['builtin', 'ffprobe']))
     .optional(),
+  SYNC_ENABLED: z.string().trim().toLowerCase().optional(),
+  SYNCTHING_URL: z.string().url().optional(),
+  SYNCTHING_API_KEY: z.string().optional(),
+  SYNC_EXPORT_PATH: z.string().optional(),
 });
 
 export function validateEnv(config: Record<string, unknown>) {
@@ -184,6 +188,10 @@ export function validateEnv(config: Record<string, unknown>) {
     throw new Error(
       'Environment validation failed:\n  READ_ALOUD_WORKER_TOKEN: READ_ALOUD_WORKER_TOKEN is required when the worker URL is configured',
     );
+  }
+
+  if (['true', '1', 'yes', 'on'].includes(result.data.SYNC_ENABLED ?? '') && !result.data.SYNCTHING_API_KEY?.trim()) {
+    throw new Error('Environment validation failed:\n  SYNCTHING_API_KEY: SYNCTHING_API_KEY is required when SYNC_ENABLED is true');
   }
   return result.data;
 }

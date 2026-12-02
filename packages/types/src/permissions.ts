@@ -17,6 +17,7 @@ export enum Permission {
   HardcoverSync = "hardcover_sync",
   ReadwiseSync = "readwise_sync",
   StorygraphSync = "storygraph_sync",
+  Syncthing = "syncthing",
   OpdsAccess = "opds_access",
   ApiKeys = "api_keys",
 
@@ -57,6 +58,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   [Permission.HardcoverSync]: "Hardcover sync",
   [Permission.ReadwiseSync]: "Readwise sync",
   [Permission.StorygraphSync]: "StoryGraph sync",
+  [Permission.Syncthing]: "Syncthing",
   [Permission.OpdsAccess]: "OPDS access",
   [Permission.ApiKeys]: "Create API keys",
   [Permission.EmailSend]: "Send by email",

@@ -8,7 +8,7 @@ import { useModifierKey } from '@/composables/useModifierKey'
 import { usePermissions } from '@/features/auth/composables/usePermissions'
 import { useBookRequestVisibility } from '@/features/book-requests/composables/useBookRequestVisibility'
 import { useSettingsNavStatus } from '../composables/useSettingsNavStatus'
-import { searchSettingsNav, visibleSettingsNav, type SettingsNavItem, type SettingsNavSearchHit } from '../lib/settings-nav'
+import { searchSettingsNav, settingsNavItemLabel, visibleSettingsNav, type SettingsNavItem, type SettingsNavSearchHit } from '../lib/settings-nav'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -90,6 +90,10 @@ function rowProps(item: SettingsNavItem): Record<string, unknown> {
 
 function handleRowClick(item: SettingsNavItem): void {
   if (item.children?.length) toggleBranch(item)
+}
+
+function itemLabel(item: SettingsNavItem): string {
+  return settingsNavItemLabel(item, t)
 }
 
 const results = computed<SettingsNavSearchHit[]>(() => searchSettingsNav(groups.value, query.value, t))
@@ -190,7 +194,7 @@ defineExpose({ focusSearch })
               :class="isActive(hit.item) ? 'font-medium text-sidebar-accent-foreground' : 'font-normal text-sidebar-foreground'"
               data-testid="settings-nav-result-label"
             >
-              {{ t(hit.item.labelKey) }}
+              {{ itemLabel(hit.item) }}
             </span>
             <span class="block truncate text-[11.5px] text-muted-foreground">{{ t(hit.group.labelKey) }}</span>
           </span>
@@ -232,7 +236,7 @@ defineExpose({ focusSearch })
                 :class="isBranchActive(item) ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground'"
                 data-testid="settings-nav-item-label"
               >
-                {{ t(item.labelKey) }}
+                {{ itemLabel(item) }}
               </span>
 
               <span
@@ -264,7 +268,7 @@ defineExpose({ focusSearch })
                 :aria-current="isActive(child) ? 'page' : undefined"
                 data-testid="settings-nav-child"
               >
-                <span class="truncate">{{ t(child.labelKey) }}</span>
+                <span class="truncate">{{ itemLabel(child) }}</span>
               </RouterLink>
             </div>
           </template>

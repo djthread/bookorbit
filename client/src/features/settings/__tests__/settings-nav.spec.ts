@@ -118,6 +118,14 @@ describe('visibleSettingsNav', () => {
     const access = server?.items.find((item) => item.id === 'users-access')
     expect(access?.children?.map((child) => child.id)).toEqual(['users'])
   })
+
+  it('shows Syncthing only with its permission', () => {
+    const withoutPermission = visibleSettingsNav(NOBODY).find((group) => group.id === 'devices')
+    const withPermission = visibleSettingsNav({ ...NOBODY, permissions: [Permission.Syncthing] }).find((group) => group.id === 'devices')
+
+    expect(withoutPermission?.items.map((item) => item.id) ?? []).not.toContain('syncthing')
+    expect(withPermission?.items.map((item) => item.id) ?? []).toContain('syncthing')
+  })
 })
 
 describe('findSettingsNavItem', () => {

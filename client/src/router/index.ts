@@ -133,6 +133,8 @@ function resolveLegacyIntegrationRoute(tab: unknown): string | null {
   switch (firstText(tab)) {
     case 'koreader':
       return 'settings-koreader'
+    case 'sync':
+      return 'settings-syncthing'
     case 'kobo':
       return 'settings-kobo'
     default:
@@ -409,6 +411,13 @@ export const routes: RouteRecordRaw[] = [
             name: 'settings-opds',
             component: () => import('@/features/settings/OpdsSettings.vue'),
             meta: { title: () => t('titles.opds') },
+          },
+          {
+            path: 'syncthing',
+            name: 'settings-syncthing',
+            component: () => import('@/features/settings/SyncthingSettings.vue'),
+            props: { embedded: true },
+            meta: { maxWidth: 'max-w-4xl', title: 'Syncthing' },
           },
           {
             path: 'email',

@@ -22,6 +22,7 @@ import {
   readAloudConfig,
   bulkRunsConfig,
   storageConfig,
+  syncConfig,
 } from './config/config';
 import { validateEnv } from './config/env.validation';
 import { loggerConfig } from './common/logger.config';
@@ -122,6 +123,7 @@ import { StoryGuidesModule } from './modules/story-guides/story-guides.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { SetupOverviewModule } from './modules/setup-overview/setup-overview.module';
 import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
+import { SyncthingModule } from './modules/syncthing/syncthing.module';
 
 @Module({
   imports: [
@@ -146,6 +148,7 @@ import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
         readAloudConfig,
         bulkRunsConfig,
         audioToolsConfig,
+        syncConfig,
       ],
     }),
     ScheduleModule.forRoot(),
@@ -241,6 +244,7 @@ import { BulkRunsModule } from './modules/bulk-runs/bulk-runs.module';
     AiModule,
     SearchModule,
     WatchDownloadModule,
+    SyncthingModule,
     AppAttestModule,
     ReadAloudModule,
     PageLocatorModule,
